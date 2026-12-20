@@ -1,0 +1,11 @@
+# Dependencies and generated output
+node_modules/
+dist/
+
+# Local environment files; keep the example templates shareable.
+.env
+.env.*
+!.env.example
+
+# Local logs
+*.log

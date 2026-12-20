@@ -1,0 +1,98 @@
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/source-serif-4/400.css';
+@import '@fontsource/source-serif-4/500.css';
+@import '@fontsource/source-serif-4/600.css';
+
+:root {
+  font-family: 'IBM Plex Sans', sans-serif;
+  color: var(--text-primary);
+  background: var(--background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: light;
+
+  --background: #F6F4EF;
+  --surface: #FFFFFF;
+  --surface-sunken: #EFECE5;
+  --border: #E3E0D8;
+  --border-strong: #CFCBC2;
+  --text-primary: #2C2C2C;
+  --text-secondary: #6B6861;
+  --text-muted: #69655D;
+  --accent: #1F5F5B;
+  --accent-hover: #194E4A;
+  --accent-soft: #E9F1EF;
+  --text-on-accent: #FFFFFF;
+  --highlight: #E8B94F;
+  --success: #2B7147;
+  --success-soft: #E9F3EC;
+  --danger: #B5483A;
+  --danger-soft: #F9ECE8;
+  --warning: #8A6816;
+  --warning-soft: #F7F1DE;
+  --overlay: rgb(44 44 44 / 40%);
+  --radius-control: 6px;
+  --radius-panel: 10px;
+  --shadow-overlay: 0 16px 40px rgb(44 44 44 / 12%);
+  --font-ui: 'IBM Plex Sans', sans-serif;
+  --font-reading: 'Source Serif 4', serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 0;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: var(--text-primary);
+  background: var(--highlight);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

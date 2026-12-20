@@ -777,6 +777,11 @@ function App() {
     (total, mcq, index) => total + (selectedAnswers[index] === mcq.correctAnswer ? 1 : 0),
     0,
   )
+  const isHistoryDrawerModal = (
+    isNarrowScreen
+    && activePanel === 'history'
+    && !conversationToDelete
+  )
 
   if (!authChecked) {
     return (
@@ -927,8 +932,8 @@ function App() {
           className={`conversation-sidebar${!isNarrowScreen && !isHistoryVisible ? ' is-hidden-desktop' : ''}${isNarrowScreen && activePanel === 'history' ? ' is-drawer-open' : ''}`}
           aria-label="Conversation history"
           aria-hidden={isNarrowScreen ? activePanel !== 'history' : !isHistoryVisible}
-          aria-modal={isNarrowScreen && activePanel === 'history' && !conversationToDelete ? true : undefined}
-          role={isNarrowScreen && activePanel === 'history' && !conversationToDelete ? 'dialog' : undefined}
+          aria-modal={isHistoryDrawerModal ? true : undefined}
+          role={isHistoryDrawerModal ? 'dialog' : undefined}
           tabIndex="-1"
         >
           <div className="history-header">

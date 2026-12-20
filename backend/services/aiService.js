@@ -249,11 +249,12 @@ function validateToolArguments(name, args) {
     throw new AIServiceError("AI provider returned invalid tool arguments.", 502, "invalid_tool_call");
   }
 
-  const allowedFields = name === "explain_topic"
-    ? ["topic"]
-    : name === "generate_mcqs"
-      ? ["notes", "numberOfQuestions"]
-      : ["notes"];
+  let allowedFields = ["notes"];
+  if (name === "explain_topic") {
+    allowedFields = ["topic"];
+  } else if (name === "generate_mcqs") {
+    allowedFields = ["notes", "numberOfQuestions"];
+  }
   if (Object.keys(args).some((key) => !allowedFields.includes(key))) {
     throw new AIServiceError("AI provider returned unsupported tool arguments.", 502, "invalid_tool_call");
   }
@@ -305,7 +306,8 @@ function getToolCalls(assistantMessage) {
   }
 
   const callIds = new Set();
-  return assistantMessage.tool_calls.map((call) => {
+  const toolCalls = [];
+  for (const call of assistantMessage.tool_calls) {
     const name = call?.function?.name;
     const id = call?.id;
     if (
@@ -320,12 +322,13 @@ function getToolCalls(assistantMessage) {
     }
 
     callIds.add(id);
-    return {
+    toolCalls.push({
       id,
       name,
       arguments: validateToolArguments(name, parseToolArguments(call.function.arguments)),
-    };
-  });
+    });
+  }
+  return toolCalls;
 }
 
 async function executeStudyTool(name, args) {
@@ -388,7 +391,8 @@ async function generateReply(message, messages, studyNotes = "") {
   const recentMessages = messages.slice(-MAX_CONTEXT_MESSAGES);
   const trimmedNotes = studyNotes.trim();
   let promptChars = message.trim().length + trimmedNotes.length;
-  const context = recentMessages.map((entry) => {
+  const context = [];
+  for (const entry of recentMessages) {
     if (
       !entry
       || !["user", "assistant"].includes(entry.role)
@@ -399,8 +403,8 @@ async function generateReply(message, messages, studyNotes = "") {
       throw new AIServiceError("Conversation history contains an invalid message.", 400, "invalid_input");
     }
     promptChars += entry.content.length;
-    return { role: entry.role, content: entry.content.trim() };
-  });
+    context.push({ role: entry.role, content: entry.content.trim() });
+  }
 
   if (promptChars > MAX_PROMPT_CHARS) {
     throw new AIServiceError(

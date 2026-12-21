@@ -10,15 +10,17 @@ function getJwtSecret() {
     : null;
 }
 
+
 function cookieOptions() {
   return {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     path: "/",
     maxAge: TOKEN_MAX_AGE,
   };
 }
+
 
 function readAuthCookie(req) {
   const cookies = req.headers.cookie?.split(";") ?? [];
